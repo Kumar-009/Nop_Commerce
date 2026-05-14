@@ -1,0 +1,8 @@
+com\nopcommerce\uitilities\ExtentListenerClass.class
+com\nopcommerce\uitilities\ReadExcelFile.class
+com\nopcommerce\pageobject\SignupPage.class
+com\nopcommerce\testcases\TC_RegisterPageTest.class
+com\nopcommerce\testcases\BaseClass.class
+com\nopcommerce\uitilities\ReadConfig.class
+com\nopcommerce\pageobject\HomePage.class
+com\nopcommerce\pageobject\RegisterUser.class
