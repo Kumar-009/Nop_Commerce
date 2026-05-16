@@ -22,14 +22,14 @@ public class TC_RegisterPageTest extends BaseClass {
 		//Signup page
 		SignupPage udetails = new SignupPage(driver);
 		udetails.enterName("Saurabh");
-		udetails.enterEmail("sdt12@gmail.com");
+		udetails.enterEmail("sfqa12@gmail.com");
 		udetails.clickOnSignup();
 		logger.info("entered user details on New User Signup");	
 		
 		//Enter Account Information Register userInformation
 		RegisterUser regUser = new RegisterUser(driver);
 		regUser.ClickOnTitle();
-		regUser.enterPassword("sdt@2345");
+		regUser.enterPassword("smkl@2345");
 		regUser.enterFname("Saurabh");
 		regUser.enterLname("kumar");
 		regUser.enterAdd("Delhi,India");

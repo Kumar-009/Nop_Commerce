@@ -17,79 +17,95 @@ import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 import com.aventstack.extentreports.reporter.configuration.Theme;
 
 public class ExtentListenerClass implements ITestListener {
-	
-	ExtentSparkReporter htmlReporter;
-	ExtentReports reports;
-	ExtentTest test;
-	
-	public void configureReport()
-	{
-		ReadConfig readConfig = new ReadConfig();
-		String timestamp = new SimpleDateFormat("yyyy.mm.dd hh.mm.ss").format(new Date());
-		String reportName = "Nop_CommerceTestReport-" + timestamp + ".html";
-		htmlReporter = new ExtentSparkReporter(System.getProperty("user.dir") + "//Reports//" + reportName);
-		reports = new ExtentReports();
-		reports.attachReporter(htmlReporter);
-		
-		//add system information/environment info to reports
-		reports.setSystemInfo("Machine:","testpc1");
-		reports.setSystemInfo("OS","Windows11");
-		reports.setSystemInfo("browser",readConfig.getBrowser());
-		reports.setSystemInfo("UserName:","Saurabh");
-		
-		//configuration to change look and feel of reports
-		htmlReporter.config().setDocumentTitle("Extent Listener Report Demo");
-		htmlReporter.config().setReportName("This is my First Report");
-		htmlReporter.config().setTheme(Theme.STANDARD);
-		
-	}
-	//Onstart method is called when any test starts.
-	public void onStart(ITestContext Result)
-	{
-		configureReport();
-		System.out.println("On Start method invoked....");
-	}
-	public void onFinish(ITestContext Result)
-	{
-		System.out.println("On Finsished method invoked......");
-		reports.flush();  //(it is mandatory to call flush method to ensure information is written to the started reporter.
-	}
-	//when testcase get failed this method is called
-	public void onTestFailure(ITestResult Result)
-	{
-		System.out.println("name of test method failed:" + Result.getName());
-		test = reports.createTest(Result.getName());
-		test.log(Status.FAIL,MarkupHelper.createLabel("Name of the failed test case is:" + Result.getName(),ExtentColor.RED));
-		//test add screen shots 
-		String screenShotPath = System.getProperty("user.dir") + "\\Screenshots\\" + Result.getName() + ".png";
-		File screeShotFile = new File(screenShotPath);
-		if(screeShotFile.exists())
-		{
-			test.fail("Captured Screenshots is below:" + test.addScreenCaptureFromPath(screenShotPath));
-		}
-		
-	}
-	//When test case get skipped this method is called
-	public void onTestSkipped(ITestResult Result)
-	{
-		System.out.println("Name of test method skipped:" + Result.getName());
-		test = reports.createTest(Result.getName());
-		test.log(Status.SKIP,MarkupHelper.createLabel("Name of the skip test case is:" + Result.getName(),ExtentColor.YELLOW));
-	}
-	public void onTestStart(ITestResult Result)
-	{
-		System.out.println("Name of the test method stsrted:" + Result.getName());
-	}
-	//when test case get passed this method is called
-	public void onTestSuccess(ITestResult Result)
-	{
-		System.out.println("Name of the method successfully executed:" + Result.getName());
-		test.log(Status.PASS,MarkupHelper.createLabel("Name of the passed test case is:" + Result.getName(),ExtentColor.GREEN));
-	}
-	public void onTestFailedButWithinSuccessPercentage(ITestResult Result)
-	{
-		
-	}
-	
 
+    ExtentSparkReporter htmlReporter;
+    ExtentReports reports;
+    ExtentTest test;
+
+    public void configureReport() {
+
+        ReadConfig readConfig = new ReadConfig();
+
+        String timestamp = new SimpleDateFormat("yyyy.MM.dd.HH.mm.ss").format(new Date());
+
+        String reportName = "Nop_CommerceTestReport-" + timestamp + ".html";
+
+        htmlReporter = new ExtentSparkReporter(
+                System.getProperty("user.dir") + "//Reports//" + reportName);
+
+        reports = new ExtentReports();
+        reports.attachReporter(htmlReporter);
+
+        // System Information
+        reports.setSystemInfo("Machine", "testpc1");
+        reports.setSystemInfo("OS", "Windows11");
+        reports.setSystemInfo("Browser", readConfig.getBrowser());
+        reports.setSystemInfo("UserName", "Saurabh");
+
+        // Report Configuration
+        htmlReporter.config().setDocumentTitle("Extent Listener Report Demo");
+        htmlReporter.config().setReportName("This is my First Report");
+        htmlReporter.config().setTheme(Theme.STANDARD);
+    }
+
+    // Before Suite Starts
+    public void onStart(ITestContext context) {
+
+        configureReport();
+
+        System.out.println("OnStart method invoked....");
+    }
+
+    // After Suite Finish
+    public void onFinish(ITestContext context) {
+
+        System.out.println("OnFinished method invoked......");
+
+        reports.flush();
+    }
+
+    // Test Start
+    public void onTestStart(ITestResult result) {
+
+        System.out.println("Name of the test method started: " + result.getName());
+
+        test = reports.createTest(result.getName());
+    }
+
+    // Test Pass
+    public void onTestSuccess(ITestResult result) {
+
+        System.out.println("Name of the method successfully executed: " + result.getName());
+
+        test.log(Status.PASS,MarkupHelper.createLabel("Name of the passed test case is: " + result.getName(),ExtentColor.GREEN));
+    }
+
+    // Test Failure
+    public void onTestFailure(ITestResult result) {
+
+        System.out.println("Name of test method failed: " + result.getName());
+
+        test.log(Status.FAIL,MarkupHelper.createLabel("Name of the failed test case is: " + result.getName(),ExtentColor.RED));
+
+        // Add Screenshot
+        String screenShotPath = System.getProperty("user.dir") + "//Screenshots//"+ result.getName() + ".png";
+        File screenShotFile = new File(screenShotPath);
+
+        if (screenShotFile.exists()) {
+
+            test.fail("Captured Screenshot is below:" + test.addScreenCaptureFromPath(screenShotPath));
+        }
+    }
+
+    // Test Skipped
+    public void onTestSkipped(ITestResult result) {
+
+        System.out.println("Name of test method skipped: " + result.getName());
+
+        test.log(Status.SKIP,MarkupHelper.createLabel("Name of the skipped test case is: " + result.getName(),ExtentColor.YELLOW));
+    }
+
+    public void onTestFailedButWithinSuccessPercentage(ITestResult result) {
+
+    }
 }
